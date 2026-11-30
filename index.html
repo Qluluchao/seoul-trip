@@ -1035,6 +1035,21 @@ if(!S.img2){S.img2=1;S.wish=S.wish||[];
  if(!S.wish.some(w=>w.id==='woy-etude'))S.wish.push({id:'woy-etude',t:'ETUDE Reborn Maker 修容棒（先勾鼻影線條再用粉暈開）',store:'Olive Young',day:0,done:false,img:'oy/etude.jpg'});
  save()}
 
+if(!S.ig3){S.ig3=1;S.wish=S.wish||[];
+ [['gayoung','Ga-young 가영 紫鑽亮白校色液（牙齒校色，刷牙前先用）','Olive Young'],
+  ['hince','hince 水光棒 01 Clear／08（拍在臉上不卡底妝）','Olive Young'],
+  ['oiad','Oiad 오아드 遮瑕液：Rosy Light（打亮）＋DK Salmon（遮黑眼圈）','Olive Young'],
+  ['dfniacin','Derma Factory 菸鹼醯胺 20% 精華','Olive Young'],
+  ['vitc','維他命 C Booster Shot（黃色軟管，Olive Young 影片推薦）','Olive Young'],
+  ['cosrx','COSRX The Niacinamide 15 精華／The Alpha-Arbutin 美白精華','Olive Young'],
+  ['menokin','MENOKIN 30 秒免洗泡泡面膜（Olive Young 限定組）','Olive Young'],
+  ['centellian','Centellian24 第七代 Madeca 積雪草修護霜','Olive Young'],
+  ['lilyeve','Lilyeve 防脫育髮頭皮精華梳','Olive Young'],
+  ['rejusun','Dr.Reju-All PDRN 舒緩防曬精華','藥局'],
+  ['pyderin','PYDERIN Clearvuster PDRN 礦物淨膚面膜（藥局才有）','藥局'],
+  ['azalea','LEO Pharma 아젤리아 Azalea 杜鵑花酸乳膏（痘痘）','藥局']
+ ].forEach(([k,t,st])=>{if(S.wish.some(w=>w.id==='wig-'+k))return;S.wish.push({id:'wig-'+k,t,store:st,day:0,done:false,img:'oy/'+k+'.jpg'})});
+ save()}
 
 
 function prepGroups(){if(!S.prep){S.prep=CHK.map(([g,l],gi)=>({id:'g'+gi,name:g,items:l.map((t,i)=>({id:'i'+gi+'_'+i,t,done:!!(S.chk&&S.chk[gi+'-'+i])}))}))}return S.prep}
