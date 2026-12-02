@@ -1053,9 +1053,10 @@ if(!S.ig3){S.ig3=1;S.wish=S.wish||[];
 if(!S.ig4){S.ig4=1;S.wish=S.wish||[];
  [['colmask','🎁 幫同事買面膜（預算 NT$500 ≈ ₩22,000，挑 Olive Young 10 片特價組）','Olive Young',''],
   ['nonfiction','NONFICTION Gentle Night 身體乳 300ml','NONFICTION 門市（聖水／三清洞）','oy/nonfiction.jpg'],
-  ['tserum','T 開頭精華（品牌待確認）','Olive Young','']
+  ['tserum','Torriden 토리든 DIVE-IN 低分子玻尿酸精華（Olive Young 常有加量組）','Olive Young','']
  ].forEach(([k,t,st,im])=>{if(S.wish.some(w=>w.id==='wig-'+k))return;const w={id:'wig-'+k,t,store:st,day:0,done:false};if(im)w.img=im;S.wish.push(w)});
  save()}
+if(!S.ig5){S.ig5=1;const w=(S.wish||[]).find(x=>x.id==='wig-tserum');if(w&&/待確認/.test(w.t))w.t='Torriden 토리든 DIVE-IN 低分子玻尿酸精華（Olive Young 常有加量組）';save()}
 
 
 function prepGroups(){if(!S.prep){S.prep=CHK.map(([g,l],gi)=>({id:'g'+gi,name:g,items:l.map((t,i)=>({id:'i'+gi+'_'+i,t,done:!!(S.chk&&S.chk[gi+'-'+i])}))}))}return S.prep}
