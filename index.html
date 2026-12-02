@@ -333,6 +333,7 @@ h3 .ibtn{margin-left:auto;font-size:.95rem}
 .wl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 8px}
 .wl.empty{padding:18px 14px;color:var(--muted);font-size:.9rem;text-align:center}
 .wgrp{font-size:.74rem;letter-spacing:.12em;color:var(--muted);margin:12px 0 2px}
+.wsub{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font-size:13px;font-weight:700;color:var(--ink);border-left:3px solid var(--brown);padding-left:8px}.wsub+ul .wstore{display:none}.wsub span{font-weight:500;font-size:12px;color:var(--muted)}
 .wl ul{list-style:none;margin:0;padding:0}
 .wl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .wl li:last-child{border-bottom:0}
@@ -1132,6 +1133,10 @@ $('#lightbox').addEventListener('click',()=>{$('#lightbox').hidden=true;$('#lbIm
 let wishPhoto='',wishDay=0;
 const WDAYS=[[0,'不限']].concat([1,2,3,4,5,6].map(i=>[i,'D'+i+' '+['12/2','12/3','12/4','12/5','12/6','12/7'][i-1]]));
 function wishDayOf(w){if(w.day!==undefined)return w.day;for(const k in DAYAREAS)if(DAYAREAS[k].includes(w.area))return +k;return 0}
+function storeRank(s){s=s||'';return /olive/i.test(s)?0:/藥局/.test(s)?1:s?2:3}
+function byStore(items){const m=new Map();items.forEach(w=>{const k=(w.store||'').trim();if(!m.has(k))m.set(k,[]);m.get(k).push(w)});
+ return [...m.entries()].sort((a,b)=>storeRank(a[0])-storeRank(b[0])||a[0].localeCompare(b[0],'zh-Hant'))}
+function storeGroupsHTML(items){return byStore(items).map(([s,ws])=>`<div class="wsub">${esc(s||'其他／沒填店名')}<span>${ws.filter(w=>!w.done).length}/${ws.length}</span></div><ul>${ws.map(wishItemHTML).join('')}</ul>`).join('')}
 function renderWish(){
  const L=S.wish;const left=L.filter(w=>!w.done).length;
  let h=`<h2 class="sec">想買清單</h2>
@@ -1143,7 +1148,7 @@ function renderWish(){
  if(!L.length)h+=`<div class="wl empty">清單還是空的</div>`;
  else{h+=`<div class="wcount">還差 <b>${left}</b> 樣 · 已買 ${L.length-left} 樣</div><div class="wl">`;
   [1,2,3,4,5,6,0].forEach(i=>{const items=L.filter(w=>wishDayOf(w)===i);if(!items.length)return;
-   h+=`<div class="wgrp">${i?esc(WDAYS[i][1]+' · '+D[i-1].area):'不限哪天'}</div><ul>${items.map(wishItemHTML).join('')}</ul>`});
+   h+=`<div class="wgrp">${i?esc(WDAYS[i][1]+' · '+D[i-1].area):'不限哪天'}</div>${storeGroupsHTML(items)}`});
   h+=`</div>`}
  $('#tab-wish').innerHTML=h;
 }
@@ -1163,7 +1168,7 @@ $('#tab-wish').addEventListener('submit',e=>{e.preventDefault();const t=$('#wT')
  const w={id:'w'+uid(),t,store:($('#wS').value||'').trim(),day:wishDay,done:false};if(wishPhoto)w.img=wishPhoto;S.wish.push(w);
  if(!save()){delete w.img;save();toast('手機空間不夠，照片沒存到')}else toast('已加入');wishPhoto='';keepScroll(renderWish);const n=$('#wT');if(n)n.focus()});
 function wishForDay(id){const items=S.wish.filter(w=>wishDayOf(w)===id);if(!items.length)return '';
- return `<h3>今天想買的</h3><div class="wl" id="dayWish"><ul>${items.map(wishItemHTML).join('')}</ul></div>`}
+ return `<h3>今天想買的</h3><div class="wl" id="dayWish">${storeGroupsHTML(items)}</div>`}
 
 /* ---------- money ---------- */
 function owedOf(e,who){if(e.split==='custom')return who==='a'?(+e.sa||0):(+e.sb||0);return e.split==='both'?e.twd/2:(e.split===who?e.twd:0)}
