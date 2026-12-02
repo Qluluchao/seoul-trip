@@ -1060,6 +1060,16 @@ if(!S.ig5){S.ig5=1;const w=(S.wish||[]).find(x=>x.id==='wig-tserum');if(w&&/待�
 if(!S.ig6){S.ig6=1;S.wish=S.wish||[];if(!S.wish.some(w=>w.id==='wig-amuse'))S.wish.push({id:'wig-amuse',t:'AMUSE Dew Serum 液態腮紅（含 2% 菸鹼醯胺｜Peach Latte／Oat Mocha）',store:'Olive Young',day:0,done:false,img:'oy/amuse.jpg'});save()}
 if(!S.ig7){S.ig7=1;S.wish=S.wish||[];if(!S.wish.some(w=>w.id==='wig-yunjac'))S.wish.push({id:'wig-yunjac',t:'YUNJAC 윤작 Skin Perfecting Protective Base Prep 保濕妝前乳 40ml（持妝、不卡粉）',store:'Olive Young',day:0,done:false,img:'oy/yunjac.jpg'});save()}
 if(!S.ig8){S.ig8=1;const w=(S.wish||[]).find(x=>x.id==='wig-yunjac');if(w&&!w.img)w.img='oy/yunjac.jpg';save()}
+if(!S.ig9){S.ig9=1;S.wish=S.wish||[];
+ [['anuamist','Anua PDRN 玻尿酸膠囊保濕噴霧'],
+  ['vdl','VDL Tone Stain 校色妝前乳 03 Serenity 藍白色（用量要少，太多會乾）'],
+  ['tcfsveil','Too cool for school Veiled Contour 膏狀修容（附毛毛粉撲，下顎線用）'],
+  ['tsfconc','TWO SLASH FOUR Flash Spot Concealer 提亮遮瑕膏（檸檬白，提亮臉頰＋鼻樑）'],
+  ['tsfcush','TWO SLASH FOUR Angelic Satin Cushion 氣墊（中性～油肌，Olive Young 限定組送遮瑕棒小樣）'],
+  ['fromlabs','FROMLABS 蛋白質膠囊護髮乳＋同系列免沖洗噴霧'],
+  ['fully','FULLY 紅番茄果醬微去角質洗面乳 120ml']
+ ].forEach(([k,t])=>{if(S.wish.some(w=>w.id==='wig-'+k))return;S.wish.push({id:'wig-'+k,t,store:'Olive Young',day:0,done:false,img:'oy/'+k+'.jpg'})});
+ save()}
 
 
 function prepGroups(){if(!S.prep){S.prep=CHK.map(([g,l],gi)=>({id:'g'+gi,name:g,items:l.map((t,i)=>({id:'i'+gi+'_'+i,t,done:!!(S.chk&&S.chk[gi+'-'+i])}))}))}return S.prep}
