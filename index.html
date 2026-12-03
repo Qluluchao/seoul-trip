@@ -599,6 +599,7 @@ const R={
   ],extra:''},
   {t:'聖水下半場（延武場街往西）',w:'沿著延武場街一路往西',stops:[
    {n:'Tamburins 聖水旗艦',q:'탬버린즈 성수',hot:1,tip:'巨型香氛蘑菇，護手霜必買',warn:'可能要排隊入場'},
+   {n:'NONFICTION 聖水',q:'논픽션 성수 연무장길',hot:1,tip:'買 Gentle Night 身體乳（購物清單有）｜延武場街 8-1，店員會講英文、可試香',warn:'11:00–20:30',walk:'約 3 分'},
    {n:'emis 聖水（Imiseu）',q:'이미스 성수',hot:1,tip:'人氣棒球帽，常缺貨',walk:'1 分'},
    {n:'DIOR 聖水',q:'디올 성수',hot:1,tip:'建築拍照打卡就好',walk:'1 分'},
    {n:'Marithé 聖水',q:'마리떼 프랑소와 저버 성수',hot:1,tip:'法式休閒，帽子、外套',walk:'4 分'},
@@ -1071,6 +1072,7 @@ if(!S.ig9){S.ig9=1;S.wish=S.wish||[];
   ['fully','FULLY 紅番茄果醬微去角質洗面乳 120ml']
  ].forEach(([k,t])=>{if(S.wish.some(w=>w.id==='wig-'+k))return;S.wish.push({id:'wig-'+k,t,store:'Olive Young',day:0,done:false,img:'oy/'+k+'.jpg'})});
  save()}
+if(!S.ig10){S.ig10=1;const w=(S.wish||[]).find(x=>x.id==='wig-nonfiction');if(w){w.day=2;w.store='NONFICTION 聖水（延武場街）'}save()}
 
 
 function prepGroups(){if(!S.prep){S.prep=CHK.map(([g,l],gi)=>({id:'g'+gi,name:g,items:l.map((t,i)=>({id:'i'+gi+'_'+i,t,done:!!(S.chk&&S.chk[gi+'-'+i])}))}))}return S.prep}
