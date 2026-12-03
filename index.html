@@ -605,7 +605,7 @@ const R={
    {n:'Marithé 聖水',q:'마리떼 프랑소와 저버 성수',hot:1,tip:'法式休閒，帽子、外套',walk:'4 分'},
    {n:'Point of View',q:'포인트오브뷰 성수',hot:1,tip:'3 層樓文具選物',warn:'12:00–20:00',walk:'1 分'},
    {n:'Same Dust 書店（Sseim）',q:'쎄임더스트',tip:'攝影書店',warn:'只開週二到週五 12:00–18:00',walk:'2 分'},
-   {n:'Amuse 聖水旗艦',q:'어뮤즈 성수 플래그십',tip:'粉色系彩妝',warn:'11:00–20:30',walk:'1 分'},
+   {n:'Amuse 聖水旗艦',q:'어뮤즈 성수 플래그십',hot:1,tip:'粉色系彩妝｜試 Dew Serum 液態腮紅（購物清單有）',warn:'11:00–20:30',walk:'1 分'},
    {n:'Matin Kim 聖水店',q:'마뗑킴 성수',hot:1,opt:1,tip:'韓國人氣女裝，試穿一次限 3 件',warn:'11:30–20:00',walk:'往北約 8 分'},
    {n:'Ready Young 藥局 延武場街',q:'성수 연무장길 레디영약국',tip:'延武場街西端，藥局清單可以在這裡補',warn:'10:00–23:00',walk:'約 8 分'},
    {n:'Ediya Coffee 聖水',q:'이디야커피 성수',ed:1,tip:'데못죽 TESTAR 小卡（11/27 起）｜聖水站附近，點地圖挑最近的',warn:'點「콜라보 세트」才送，限量會提早送完，先問還有沒有'}
@@ -1073,6 +1073,7 @@ if(!S.ig9){S.ig9=1;S.wish=S.wish||[];
  ].forEach(([k,t])=>{if(S.wish.some(w=>w.id==='wig-'+k))return;S.wish.push({id:'wig-'+k,t,store:'Olive Young',day:0,done:false,img:'oy/'+k+'.jpg'})});
  save()}
 if(!S.ig10){S.ig10=1;const w=(S.wish||[]).find(x=>x.id==='wig-nonfiction');if(w){w.day=2;w.store='NONFICTION 聖水（延武場街）'}save()}
+if(!S.ig11){S.ig11=1;const w=(S.wish||[]).find(x=>x.id==='wig-amuse');if(w){w.day=2;w.store='Amuse 聖水旗艦（Olive Young 也有）'}save()}
 
 
 function prepGroups(){if(!S.prep){S.prep=CHK.map(([g,l],gi)=>({id:'g'+gi,name:g,items:l.map((t,i)=>({id:'i'+gi+'_'+i,t,done:!!(S.chk&&S.chk[gi+'-'+i])}))}))}return S.prep}
